@@ -38,3 +38,11 @@
 .qty{
     padding: 0.5rem;
 }
+
+.price{
+  color:black
+}
+
+.price.price-unavailable {
+  color: gray;
+}

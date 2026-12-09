@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { Article } from '../models/article'
+import { NgClass } from '@angular/common';
+import { Article } from '../models/article';
 
 @Component({
-  imports: [],
+  imports: [NgClass],
   selector: 'app-article-item',
   styleUrl: './article-item.css',
   templateUrl: './article-item.html',
