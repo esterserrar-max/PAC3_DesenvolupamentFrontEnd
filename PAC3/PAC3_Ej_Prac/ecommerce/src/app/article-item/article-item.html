@@ -1,4 +1,5 @@
-<article class="article-card">
+<article class="article-card"
+[ngClass]="{ 'on-sale': article.isOnSale }">
   <img [src]="article.imageUrl" [alt]="article.name" />
 
   <h3>{{ article.name }}</h3>

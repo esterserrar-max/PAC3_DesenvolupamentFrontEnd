@@ -12,6 +12,10 @@
   border-radius: 6px;
 }
 
+.article-card.on-sale {
+  background-color: #eec4ee;
+  border-color: #000000;
+}
 
 .available-stock {
   color: #15803d; /* Verd */

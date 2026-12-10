@@ -1,28 +1,34 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { Article } from '../models/article';
+import { Article, ArticleQuantityChange } from '../models/article';
 
 @Component({
   imports: [NgClass],
   selector: 'app-article-item',
   styleUrl: './article-item.css',
   templateUrl: './article-item.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ArticleItem {
-  article: Article = {
-    name: 'Motxilla Urbana Impermeable 25L',
-    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600',
-    price: 54.95,
-    isOnSale: true,
-    quantityInCart: 1,
-  };
+  @Input({ required: true }) article!: Article;
+  @Output() quantityChange = new EventEmitter<ArticleQuantityChange>();
+  
+  incrementar(): void{
+  const newQuantity = this.article.quantityInCart + 1;
+    this.quantityChange.emit({
+      article: this.article,
+      quantity: newQuantity,
+    });
 
-incrementar(): void{
-  this.article.quantityInCart++;
 }
 decrementar(): void {
     if (this.article.quantityInCart > 0) {
-      this.article.quantityInCart--;
-    }
+      const newQuantity = this.article.quantityInCart - 1;
+      this.quantityChange.emit({
+        article: this.article,
+        quantity: newQuantity,
+      })
   }
 }
+}
+
