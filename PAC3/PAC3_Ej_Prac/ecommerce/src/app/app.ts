@@ -1,13 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Navbar, NavSection } from './navbar/navbar';
 import { ArticleList } from './article-list/article-list';
+import { ArticleNewTemplate } from './article-new-template/article-new-template';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ArticleList],
+  imports: [Navbar, ArticleList, ArticleNewTemplate],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('ecommerce');
+  currentSection: NavSection = 'list';
+
+  onSectionChange(section: NavSection): void {
+    this.currentSection = section;
+  }
 }

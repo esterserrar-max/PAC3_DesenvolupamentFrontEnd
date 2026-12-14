@@ -1,6 +1,12 @@
-<main>
-  <h1>Botiga</h1>
-  <app-article-list />
-</main>
 
-<router-outlet />
+<app-navbar (selectSection)="onSectionChange($event)" />
+<main class="main-content">
+  @if (currentSection === 'list') {
+    <h1>Botiga</h1>
+    <app-article-list />
+  } @else if (currentSection === 'template') {
+    <app-article-new-template />
+  } @else if (currentSection === 'reactive') {
+    <p>Formulari nou article (reactiu) — Exercici 7</p>
+  }
+</main>

@@ -1,0 +1,78 @@
+<form #articleForm="ngForm" (ngSubmit)="onSubmit()" class="article-form">
+  <div class="form-field">
+    <label for="name">Nom de l'article</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      placeholder="Nom de l'article"
+      [(ngModel)]="article.name"
+      #nameCtrl="ngModel"
+      required
+    />
+    @if (nameCtrl.invalid && (nameCtrl.touched || nameCtrl.dirty || articleForm.submitted)){
+         <div class="error">
+        @if (nameCtrl.errors?.['required']) {
+          El nom de l'article és obligatori
+        }
+      </div>
+    } 
+  </div>
+
+  <div class="form-field">
+    <label for="price">Preu de l'article</label>
+    <input
+      id="price"
+      name="price"
+      type="number"
+      step="0.01"
+      placeholder="Preu de l'article"
+      [(ngModel)]="article.price"
+      #priceCtrl="ngModel"
+      required
+    />
+     @if (priceCtrl.invalid && (priceCtrl.touched || priceCtrl.dirty || articleForm.submitted)) {
+      <div class="error">
+        @if (priceCtrl.errors?.['required']) {
+          El preu és obligatori
+        }
+      </div>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="url">Enllaç de la imatge</label>
+    <input
+      name="url"
+      type="text"
+      placeholder="URL de la imatge de l'article"
+      [(ngModel)]="article.imageUrl"
+      #urlCtrl="ngModel"
+      pattern="https?:\/\/.*[a-zA-Z0-9]+\.[a-zA-Z]{2,3}(\/.*)?"
+      required
+    />
+    @if (urlCtrl.invalid && (urlCtrl.touched || urlCtrl.dirty || articleForm.submitted)) {
+      <div class="error">
+        @if (urlCtrl.errors?.['required']) {
+          L'URL de la imatge és obligatòria
+        } @else if (urlCtrl.errors?.['pattern']) {
+          L'URL de la imatge no sembla una URL vàlida
+        }
+      </div>
+    }
+  </div>
+
+  <div class="form-checkbox">
+    <input
+      id="isOnSale"
+      name="isOnSale"
+      type="checkbox"
+      [(ngModel)]="article.isOnSale"
+    />
+    <label for="isOnSale">En oferta</label>
+  </div>
+
+  <button type="submit" [disabled]="articleForm.invalid">
+    Crear article
+  </button>
+</form>

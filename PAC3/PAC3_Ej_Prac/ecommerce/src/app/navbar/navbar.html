@@ -1,0 +1,15 @@
+<nav class="navbar" aria-label="Menú principal">
+  <span class="brand">Ecommerce</span>
+
+  <ul class="nav-list">
+    @for (item of navItems; track item.label) {
+      <li>
+        <button type="button" (click)="onSelect(item.section)">
+          {{ item.label }}
+        </button>
+      </li>
+    }
+  </ul>
+</nav>
+
+
