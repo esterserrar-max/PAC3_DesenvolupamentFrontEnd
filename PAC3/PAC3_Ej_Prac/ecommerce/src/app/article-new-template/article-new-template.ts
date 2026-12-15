@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 
 export interface NewArticleForm {
   name: string;
@@ -30,9 +30,17 @@ export class ArticleNewTemplate {
     };
   }
 
-  onSubmit(): void {
-    this.submitted = true;
-    console.log('Nou article (plantilla):', this.article);
-    this.article = this.createEmptyArticle();
+  onSubmit(form: NgForm): void {
+  this.submitted = true;
+
+  if (form.invalid) {
+    return;
   }
+
+  console.log('Nou article (plantilla):', this.article);
+
+  this.article = this.createEmptyArticle();
+  form.resetForm(this.article);
+  this.submitted = false;
+}
 }

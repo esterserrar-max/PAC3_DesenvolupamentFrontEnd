@@ -1,0 +1,68 @@
+<form [formGroup]="articleForm" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="field-form">
+        <label for="name">Nom de l'article</label>
+        <input id="name" type="text" formControlName="name" class="info-label" placeholder="Nom de l'article">
+        @if (
+        articleForm.get('name')?.invalid &&
+        (articleForm.get('name')?.touched || articleForm.get('name')?.dirty)
+        ) {
+        <div>
+            @if (articleForm.get('name')?.hasError('required')) {
+            <span>El nom és obligatori.</span>
+            }
+            @if (articleForm.get('name')?.hasError('forbiddenName')) {
+            <span>Aquest nom no està permès.</span>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="field-form">
+        <label for="price">Preu de l'article</label>
+        <input id="price" type="number" formControlName="price" class="info-label" placeholder="Preu de l'article">
+        @if (
+        articleForm.get('price')?.invalid &&
+        (articleForm.get('price')?.touched || articleForm.get('price')?.dirty)
+        ) {
+        <div>
+            @if (articleForm.get('price')?.hasError('required')) {
+            <span>El preu és obligatori.</span>
+            }
+            @if (articleForm.get('price')?.hasError('min')) {
+            <span>El preu mínim és 0.1</span>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="field-form">
+        <label for="imageUrl">URL de la imatge</label>
+        <input id="imageUrl" type="text" formControlName="imageUrl" class="info-label"
+            placeholder="URL de la imatge de l'article">
+        @if (
+        articleForm.get('imageUrl')?.invalid &&
+        (articleForm.get('imageUrl')?.touched || articleForm.get('imageUrl')?.dirty)
+        ) {
+        <div>
+            @if (articleForm.get('imageUrl')?.hasError('required')) {
+            <span>La URL és obligatòria.</span>
+            }
+            @if (articleForm.get('imageUrl')?.hasError('pattern')) {
+            <span>L'URL de la imatge no sembla una URL vàlida.</span>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="form-checkbox">
+        <div class="form-checkbox">
+            <input id="isOnSale" name="isOnSale" type="checkbox" />
+            <label for="isOnSale">En oferta</label>
+        </div>
+    </div>
+
+    <button type="submit" [disabled]="articleForm.invalid">
+        Crear article
+    </button>
+
+</form>
