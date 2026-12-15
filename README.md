@@ -4,7 +4,10 @@
 
 ## Project Overview
 
-This repository contains the exercises developed for **PAC3**, focused on building modular Angular components, managing component communication and change detection, and implementing both template-driven and reactive forms.
+## Project Overview
+
+This repository contains university coursework exercises developed for **PAC3** at the **Universitat Oberta de Catalunya (UOC)**, focused on building modular Angular components, managing component communication and change detection, and implementing both template-driven and reactive forms.
+
 
 ---
 
